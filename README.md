@@ -31,6 +31,26 @@ Run the Actor on a schedule with monitor mode on, and each run returns only post
 }
 ```
 
+## Use it from an AI assistant (MCP)
+
+Apify's hosted MCP server exposes the Actor as a tool, so an MCP client can fetch channel posts when you ask it to. You need an Apify account and API token; runs are billed to that account at the same $2 per 1,000 posts.
+
+Server URL (remote, streamable HTTP):
+
+```
+https://mcp.apify.com/?tools=johnveds15/telegram-channel-scraper
+```
+
+Claude Code:
+
+```bash
+claude mcp add --transport http telegram-scraper \
+  "https://mcp.apify.com/?tools=johnveds15/telegram-channel-scraper" \
+  --header "Authorization: Bearer $APIFY_TOKEN"
+```
+
+Other clients that accept a remote server with a request header take the same URL and `Authorization: Bearer <token>` header.
+
 ## Limits (both methods)
 
 - Public channels only. Private channels, invite links and groups have no web preview.
